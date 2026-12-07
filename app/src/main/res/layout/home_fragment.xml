@@ -4,141 +4,175 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F7FC">
+    android:background="#F4F7FF">
 
     <FrameLayout
         android:id="@+id/linearLayoutHome"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:fillViewport="true"
-            android:clipToPadding="false"
-            android:paddingBottom="88dp">
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="12dp">
 
+                <!-- Reference-style profile header -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingBottom="14dp">
-
-                    <ImageView
-                        android:id="@+id/imageDashboardProfile"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:background="#DCE8FF"
-                        android:contentDescription="Profile photo"
-                        android:src="@android:drawable/ic_menu_camera" />
-
-                    <LinearLayout
+                    android:paddingBottom="10dp">
+                    <FrameLayout
+                        android:layout_width="58dp"
+                        android:layout_height="58dp">
+                        <ImageView
+                            android:id="@+id/imageDashboardProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="#DCE8FF"
+                            android:contentDescription="প্রোফাইল ছবি"
+                            android:scaleType="centerCrop"
+                            android:src="@android:drawable/ic_menu_camera" />
+                        <ImageButton
+                            android:id="@+id/buttonEditProfile"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_gravity="bottom|end"
+                            android:backgroundTint="#1479E8"
+                            android:contentDescription="প্রোফাইল ছবি পরিবর্তন"
+                            android:src="@android:drawable/ic_menu_camera"
+                            app:tint="#FFFFFF" />
+                    </FrameLayout>
+                    <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:paddingStart="10dp">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="আমার মানি ম্যানেজার"
-                            android:textColor="#17233D"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="আপনার অর্থের হিসাব এক জায়গায়"
-                            android:textColor="#75819A"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
+                        android:paddingStart="10dp"
+                        android:text="আমার মানি ম্যানেজার"
+                        android:textColor="#111D50"
+                        android:textSize="21sp"
+                        android:textStyle="bold" />
                     <ImageButton
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="40dp"
+                        android:layout_height="44dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Notifications"
+                        android:contentDescription="নোটিফিকেশন"
                         android:src="@android:drawable/ic_dialog_info"
-                        app:tint="#50617F" />
+                        app:tint="#111D50" />
                     <ImageButton
                         android:id="@+id/buttonDashboardSettings"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
+                        android:layout_width="40dp"
+                        android:layout_height="44dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Settings"
+                        android:contentDescription="সেটিংস"
                         android:src="@android:drawable/ic_menu_preferences"
-                        app:tint="#50617F" />
-                    <ImageButton
-                        android:id="@+id/buttonEditProfile"
-                        android:layout_width="34dp"
-                        android:layout_height="34dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Change profile photo"
-                        android:src="@android:drawable/ic_menu_camera"
-                        app:tint="#2457C5" />
+                        app:tint="#111D50" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginBottom="12dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:background="#FFFFFF"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="6dp">
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="⌕  লেনদেন খুঁজুন"
-                        android:textColor="#8792A8"
-                        android:textSize="14sp" />
-                    <Button
-                        android:id="@+id/buttonDashboardSearch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="38dp"
-                        android:text="সার্চ"
-                        android:textAllCaps="false" />
-                </LinearLayout>
-
+                <!-- Date, search and backup controls -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="10dp">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="সময়:"
-                        android:textColor="#64718B"
-                        android:textSize="13sp" />
-                    <Button android:id="@+id/filterDashboardDay" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginStart="4dp" android:minWidth="0dp" android:text="দিন" android:textAllCaps="false" android:textSize="11sp" />
-                    <Button android:id="@+id/filterDashboardWeek" android:layout_width="wrap_content" android:layout_height="36dp" android:minWidth="0dp" android:text="সপ্তাহ" android:textAllCaps="false" android:textSize="11sp" />
-                    <Button android:id="@+id/filterDashboardMonth" android:layout_width="wrap_content" android:layout_height="36dp" android:minWidth="0dp" android:text="মাস" android:textAllCaps="false" android:textSize="11sp" />
-                    <Button android:id="@+id/filterDashboardYear" android:layout_width="wrap_content" android:layout_height="36dp" android:minWidth="0dp" android:text="বছর" android:textAllCaps="false" android:textSize="11sp" />
+                        android:text="তারিখ:"
+                        android:textColor="#33466E"
+                        android:textStyle="bold"
+                        android:textSize="12sp" />
+                    <Button
+                        android:id="@+id/filterDashboardMonth"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_weight="1"
+                        android:minWidth="0dp"
+                        android:text="এই মাস ▾"
+                        android:textAllCaps="false"
+                        android:textSize="11sp"
+                        android:backgroundTint="#087DE8"
+                        android:textColor="#FFFFFF" />
+                    <Button
+                        android:id="@+id/filterDashboardDay"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:visibility="gone"
+                        android:text="দিন" />
+                    <Button
+                        android:id="@+id/filterDashboardWeek"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:visibility="gone"
+                        android:text="সপ্তাহ" />
+                    <Button
+                        android:id="@+id/filterDashboardYear"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:visibility="gone"
+                        android:text="বছর" />
+                    <Button
+                        android:id="@+id/buttonDashboardSearch"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="5dp"
+                        android:minWidth="0dp"
+                        android:text="⌕  খুঁজুন..."
+                        android:textAllCaps="false"
+                        android:textSize="11sp"
+                        android:backgroundTint="#FFFFFF"
+                        android:textColor="#354A75" />
+                    <Button
+                        android:id="@+id/buttonDashboardBackup"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_weight="1.15"
+                        android:layout_marginStart="5dp"
+                        android:minWidth="0dp"
+                        android:text="⬆ ব্যাকআপ"
+                        android:textAllCaps="false"
+                        android:textSize="10sp"
+                        android:backgroundTint="#FFFFFF"
+                        android:textColor="#354A75" />
                 </LinearLayout>
+                <TextView
+                    android:id="@+id/textDashboardBackupStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="9dp"
+                    android:gravity="end"
+                    android:text="সর্বশেষ ব্যাকআপ: তথ্য নেই"
+                    android:textColor="#52617D"
+                    android:textSize="10sp" />
 
+                <!-- Blue balance panel -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
+                    android:layout_marginBottom="10dp"
                     app:cardCornerRadius="20dp"
-                    app:cardElevation="3dp"
-                    app:cardBackgroundColor="#2457C5">
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="#0869D8">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="20dp">
+                        android:padding="17dp"
+                        android:background="#0869D8">
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -148,18 +182,19 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="মোট ব্যালেন্স"
-                                android:textColor="#DCE7FF"
-                                android:textSize="14sp" />
+                                android:text="▣  মোট ব্যালেন্স"
+                                android:textColor="#FFFFFF"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
                             <Button
                                 android:id="@+id/buttonBalanceVisibility"
                                 android:layout_width="wrap_content"
-                                android:layout_height="38dp"
+                                android:layout_height="36dp"
                                 android:minWidth="0dp"
-                                android:text="◎ লুকান"
+                                android:text="◉ লুকান"
                                 android:textAllCaps="false"
                                 android:textColor="#FFFFFF"
-                                android:backgroundTint="#416FCB" />
+                                android:backgroundTint="#327FD9" />
                         </LinearLayout>
                         <TextView
                             android:id="@+id/textViewTotalAccounts"
@@ -168,191 +203,267 @@
                             android:layout_marginTop="8dp"
                             android:text="—"
                             android:textColor="#FFFFFF"
-                            android:textSize="30sp"
+                            android:textSize="32sp"
                             android:textStyle="bold" />
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
+                            android:layout_marginTop="4dp"
                             android:text="সব অ্যাকাউন্টের বর্তমান মোট"
-                            android:textColor="#DCE7FF"
+                            android:textColor="#DCEAFF"
                             android:textSize="12sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="নির্বাচিত সময়ের সারাংশ"
-                    android:textColor="#17233D"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
+                <!-- Quick add panel -->
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="1dp"
+                    android:layout_marginBottom="10dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#DDF8E4">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="⚡ দ্রুত যোগ করুন"
+                            android:textColor="#176B39"
+                            android:textStyle="bold"
+                            android:textSize="16sp" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="7dp">
+                            <Button
+                                android:id="@+id/buttonQuickIncome"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="4dp"
+                                android:text="＋ আয় যোগ করুন"
+                                android:textAllCaps="false"
+                                android:textSize="11sp"
+                                android:backgroundTint="#FFFFFF"
+                                android:textColor="#16843F" />
+                            <Button
+                                android:id="@+id/buttonQuickExpense"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:layout_marginHorizontal="4dp"
+                                android:text="− ব্যয় যোগ করুন"
+                                android:textAllCaps="false"
+                                android:textSize="11sp"
+                                android:backgroundTint="#FFFFFF"
+                                android:textColor="#C52D39" />
+                            <Button
+                                android:id="@+id/buttonQuickTransfer"
+                                android:layout_width="0dp"
+                                android:layout_height="48dp"
+                                android:layout_weight="1"
+                                android:layout_marginStart="4dp"
+                                android:text="⇄ ট্রান্সফার"
+                                android:textAllCaps="false"
+                                android:textSize="11sp"
+                                android:backgroundTint="#FFFFFF"
+                                android:textColor="#1768D0" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Three pastel period summary cards -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="10dp">
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="92dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="1dp"
+                        app:cardBackgroundColor="#DDF7E2">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="5dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↓  মাসিক আয়"
+                                android:textColor="#16783B"
+                                android:textStyle="bold"
+                                android:textSize="13sp" />
+                            <com.money.manager.ex.view.RobotoTextView
+                                android:id="@+id/textViewIncome"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="#10204D"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+                            <ProgressBar
+                                android:id="@+id/progressBarIncome"
+                                style="?android:attr/progressBarStyleHorizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="3dp"
+                                android:progressDrawable="@drawable/progress_income" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="92dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="4dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="1dp"
+                        app:cardBackgroundColor="#FBE0E0">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="5dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↑  মাসিক ব্যয়"
+                                android:textColor="#B92D39"
+                                android:textStyle="bold"
+                                android:textSize="13sp" />
+                            <com.money.manager.ex.view.RobotoTextView
+                                android:id="@+id/textViewExpenses"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="#10204D"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+                            <ProgressBar
+                                android:id="@+id/progressBarExpenses"
+                                style="?android:attr/progressBarStyleHorizontal"
+                                android:layout_width="match_parent"
+                                android:layout_height="3dp"
+                                android:progressDrawable="@drawable/progress_expenses" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="0dp"
+                        android:layout_height="92dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="1dp"
+                        app:cardBackgroundColor="#DDF5FA">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="5dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="◎  সঞ্চয়"
+                                android:textColor="#087B9D"
+                                android:textStyle="bold"
+                                android:textSize="13sp" />
+                            <com.money.manager.ex.view.RobotoTextView
+                                android:id="@+id/textViewDifference"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:textColor="#10204D"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <!-- Category donut -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#E8FBEA">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="11dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="🟢  খরচের খাত"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:textSize="17sp"
+                            android:background="#079B35"
+                            android:padding="9dp" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="8dp">
+                            <FrameLayout
+                                android:id="@+id/dashboardDonutContainer"
+                                android:layout_width="136dp"
+                                android:layout_height="136dp" />
+                            <LinearLayout
+                                android:id="@+id/dashboardCategoryLegend"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:paddingStart="12dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Recent transactions -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="2dp"
                     app:cardBackgroundColor="#FFFFFF">
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="14dp">
-                        <include layout="@layout/merge_main_footer_income_expenses" />
+                        android:padding="10dp">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="◷  সাম্প্রতিক লেনদেন"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:textSize="17sp"
+                            android:background="#7915D9"
+                            android:padding="9dp" />
+                        <LinearLayout
+                            android:id="@+id/dashboardRecentTransactions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="5dp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="দ্রুত যোগ"
-                    android:textColor="#17233D"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:orientation="horizontal">
-                    <Button
-                        android:id="@+id/buttonQuickIncome"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginEnd="5dp"
-                        android:layout_weight="1"
-                        android:text="＋ আয়"
-                        android:textAllCaps="false"
-                        android:backgroundTint="#DDF4E6"
-                        android:textColor="#21834B" />
-                    <Button
-                        android:id="@+id/buttonQuickExpense"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="5dp"
-                        android:layout_marginEnd="5dp"
-                        android:layout_weight="1"
-                        android:text="− ব্যয়"
-                        android:textAllCaps="false"
-                        android:backgroundTint="#FCE5E5"
-                        android:textColor="#C54B50" />
-                    <Button
-                        android:id="@+id/buttonQuickTransfer"
-                        android:layout_width="0dp"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="5dp"
-                        android:layout_weight="1"
-                        android:text="⇄ ট্রান্সফার"
-                        android:textAllCaps="false"
-                        android:backgroundTint="#E7E9FF"
-                        android:textColor="#5559A8" />
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="খরচের ক্যাটাগরি"
-                    android:textColor="#17233D"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="1dp"
-                    app:cardBackgroundColor="#FFFFFF">
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
-                        <FrameLayout android:id="@+id/dashboardDonutContainer" android:layout_width="132dp" android:layout_height="132dp" />
-                        <LinearLayout android:id="@+id/dashboardCategoryLegend" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="12dp" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="সাম্প্রতিক লেনদেন"
-                    android:textColor="#17233D"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="1dp"
-                    app:cardBackgroundColor="#FFFFFF">
-                    <LinearLayout android:id="@+id/dashboardRecentTransactions" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" />
-                </androidx.cardview.widget.CardView>
-
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="#E8EEF9" android:gravity="center_vertical" android:orientation="horizontal" android:padding="10dp">
-                    <TextView android:id="@+id/textDashboardBackupStatus" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="☁  ব্যাকআপের তথ্য" android:textColor="#52617D" android:textSize="12sp" />
-                    <Button android:id="@+id/buttonDashboardBackup" android:layout_width="wrap_content" android:layout_height="40dp" android:text="এখন ব্যাকআপ" android:textAllCaps="false" android:textSize="11sp" />
-                </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="64dp"
-                android:layout_marginTop="6dp"
-                android:background="#FFFFFF"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:elevation="6dp">
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="⌂\nহোম"
-                    android:textAllCaps="false"
-                    android:textSize="11sp"
-                    android:backgroundTint="#E8EEFA"
-                    android:textColor="#2457C5" />
-                <Button
-                    android:id="@+id/navDashboardTransactions"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="☷\nলেনদেন"
-                    android:textAllCaps="false"
-                    android:textSize="11sp"
-                    android:backgroundTint="#FFFFFF"
-                    android:textColor="#64718B" />
-                <Button
-                    android:id="@+id/navDashboardAdd"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="＋\nযোগ"
-                    android:textAllCaps="false"
-                    android:textSize="11sp"
-                    android:backgroundTint="#FFFFFF"
-                    android:textColor="#64718B" />
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="▥\nরিপোর্ট"
-                    android:textAllCaps="false"
-                    android:textSize="11sp"
-                    android:backgroundTint="#FFFFFF"
-                    android:textColor="#64718B" />
-                <Button
-                    android:id="@+id/navDashboardMore"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:text="•••\nআরও"
-                    android:textAllCaps="false"
-                    android:textSize="11sp"
-                    android:backgroundTint="#FFFFFF"
-                    android:textColor="#64718B" />
-            </LinearLayout>
                 <ExpandableListView
                     android:id="@+id/listViewAccountBills"
                     android:layout_width="match_parent"
@@ -366,19 +477,64 @@
                     android:visibility="gone" />
             </LinearLayout>
         </ScrollView>
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fab"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:layout_margin="16dp"
-            android:contentDescription="Add transaction"
-            android:src="@drawable/ic_action_add_dark"
-            app:backgroundTint="@color/md_accent"
-            app:rippleColor="@color/md_primary_dark" />
     </FrameLayout>
 
+    <!-- Persistent bottom navigation -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+        <Button
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="⌂\nহোম"
+            android:textAllCaps="false"
+            android:textSize="11sp"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#0875E5" />
+        <Button
+            android:id="@+id/navDashboardTransactions"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="☷\nলেনদেন"
+            android:textAllCaps="false"
+            android:textSize="11sp"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#34466A" />
+        <Button
+            android:id="@+id/navDashboardAdd"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="＋"
+            android:textSize="25sp"
+            android:backgroundTint="#0875E5"
+            android:textColor="#FFFFFF" />
+        <Button
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="▥\nরিপোর্ট"
+            android:textAllCaps="false"
+            android:textSize="11sp"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#34466A" />
+        <Button
+            android:id="@+id/navDashboardMore"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="•••\nআরও"
+            android:textAllCaps="false"
+            android:textSize="11sp"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#34466A" />
+    </LinearLayout>
     <include
         android:id="@+id/linearLayoutWelcome"
         layout="@layout/welcome_layout"
