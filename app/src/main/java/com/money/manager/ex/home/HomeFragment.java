@@ -579,6 +579,253 @@ public class HomeFragment
         startLoaders();
     }
 
+
+    private String dashboardDateWhere() {
+        switch (dashboardPeriod) {
+            case "day": return "date(Date)=date('now','localtime')";
+            case "week": return "date(Date)>=date('now','localtime','-6 days') AND date(Date)<=date('now','localtime')";
+            case "year": return "date(Date)>=date('now','localtime','start of year') AND date(Date)<=date('now','localtime')";
+            default: return "date(Date)>=date('now','localtime','start of month') AND date(Date)<=date('now','localtime')";
+        }
+    }
+
+    private void setupDashboardDateFilters(View root) {
+        dashboardPeriod = requireContext().getSharedPreferences("dashboard_preferences", 0)
+                .getString("dashboard_period", "month");
+        bindPeriodButton(root, R.id.filterDashboardDay, "day");
+        bindPeriodButton(root, R.id.filterDashboardWeek, "week");
+        bindPeriodButton(root, R.id.filterDashboardMonth, "month");
+        bindPeriodButton(root, R.id.filterDashboardYear, "year");
+        updatePeriodButtonStyles(root);
+    }
+
+    private void bindPeriodButton(View root, int id, String period) {
+        View button = root.findViewById(id);
+        if (button != null) button.setOnClickListener(v -> {
+            dashboardPeriod = period;
+            requireContext().getSharedPreferences("dashboard_preferences", 0)
+                    .edit().putString("dashboard_period", period).apply();
+            updatePeriodButtonStyles(root);
+            LoaderManager manager = getLoaderManager();
+            manager.restartLoader(LOADER_INCOME_EXPENSES, null, this);
+            manager.restartLoader(LOADER_DASHBOARD_CATEGORIES, null, this);
+            manager.restartLoader(LOADER_DASHBOARD_RECENT, null, this);
+        });
+    }
+
+    private void updatePeriodButtonStyles(View root) {
+        int[] ids = {R.id.filterDashboardDay, R.id.filterDashboardWeek,
+                R.id.filterDashboardMonth, R.id.filterDashboardYear};
+        String[] periods = {"day", "week", "month", "year"};
+        for (int i = 0; i < ids.length; i++) {
+            Button button = root.findViewById(ids[i]);
+            if (button != null) {
+                boolean selected = dashboardPeriod.equals(periods[i]);
+                button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                        selected ? Color.rgb(36,87,197) : Color.rgb(232,238,249)));
+                button.setTextColor(selected ? Color.WHITE : Color.rgb(80,97,127));
+            }
+        }
+    }
+
+    private void renderDashboardCategories(Cursor cursor) {
+        if (getView() == null) return;
+        android.widget.FrameLayout chartHost = getView().findViewById(R.id.dashboardDonutContainer);
+        LinearLayout legend = getView().findViewById(R.id.dashboardCategoryLegend);
+        if (chartHost == null || legend == null) return;
+        chartHost.removeAllViews();
+        legend.removeAllViews();
+        ArrayList<String> labels = new ArrayList<>();
+        ArrayList<Float> values = new ArrayList<>();
+        ArrayList<Integer> colors = new ArrayList<>();
+        int[] palette = {Color.rgb(58,122,226), Color.rgb(80,185,143), Color.rgb(247,174,76),
+                Color.rgb(224,104,125), Color.rgb(143,121,211), Color.rgb(73,181,190)};
+        if (cursor != null) {
+            cursor.moveToPosition(-1);
+            while (cursor.moveToNext()) {
+                labels.add(cursor.getString(cursor.getColumnIndexOrThrow("Category")));
+                values.add((float)Math.max(0, cursor.getDouble(cursor.getColumnIndexOrThrow("TOTAL"))));
+                colors.add(palette[(labels.size()-1) % palette.length]);
+            }
+        }
+        if (labels.isEmpty()) {
+            TextView empty = new TextView(requireContext());
+            empty.setText("এই সময়ে কোনো খরচ নেই");
+            empty.setTextColor(Color.GRAY);
+            legend.addView(empty);
+            return;
+        }
+        chartHost.addView(new DashboardDonutView(requireContext(), values, colors));
+        for (int i = 0; i < labels.size(); i++) {
+            LinearLayout row = new LinearLayout(requireContext());
+            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            row.setPadding(0, 4, 0, 4);
+            View dot = new View(requireContext());
+            dot.setBackgroundColor(colors.get(i));
+            row.addView(dot, new LinearLayout.LayoutParams(10, 10));
+            TextView name = new TextView(requireContext());
+            name.setText(labels.get(i));
+            name.setTextColor(Color.rgb(65,78,101));
+            name.setTextSize(12);
+            name.setMaxLines(1);
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            name.setPadding(8, 0, 4, 0);
+            row.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView amount = new TextView(requireContext());
+            amount.setText(mHideBalances ? "****" : mCurrencyService.getCurrencyFormatted(
+                    mCurrencyService.getBaseCurrencyId(), MoneyFactory.fromDouble(values.get(i))));
+            amount.setTextColor(Color.rgb(85,98,120));
+            amount.setTextSize(11);
+            row.addView(amount);
+            legend.addView(row);
+        }
+    }
+
+    private void renderDashboardRecent(Cursor cursor) {
+        if (getView() == null) return;
+        LinearLayout list = getView().findViewById(R.id.dashboardRecentTransactions);
+        if (list == null) return;
+        list.removeAllViews();
+        if (cursor == null || cursor.getCount() == 0) {
+            TextView empty = new TextView(requireContext());
+            empty.setText("এই সময়ে কোনো লেনদেন নেই");
+            empty.setTextColor(Color.GRAY);
+            empty.setPadding(6, 12, 6, 12);
+            list.addView(empty);
+            return;
+        }
+        cursor.moveToPosition(-1);
+        while (cursor.moveToNext()) {
+            String type = cursor.getString(cursor.getColumnIndexOrThrow("TransactionType"));
+            String category = cursor.getString(cursor.getColumnIndexOrThrow("Category"));
+            String payee = cursor.getString(cursor.getColumnIndexOrThrow("PayeeName"));
+            String account = cursor.getString(cursor.getColumnIndexOrThrow("AccountName"));
+            String date = cursor.getString(cursor.getColumnIndexOrThrow("Date"));
+            double amount = cursor.getDouble(cursor.getColumnIndexOrThrow("AmountBaseConvRate"));
+            boolean income = "Deposit".equals(type);
+            LinearLayout row = new LinearLayout(requireContext());
+            row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            row.setPadding(4, 10, 4, 10);
+            TextView icon = new TextView(requireContext());
+            icon.setText(income ? "＋" : "−");
+            icon.setTextSize(20);
+            icon.setGravity(android.view.Gravity.CENTER);
+            icon.setTextColor(income ? Color.rgb(35,140,83) : Color.rgb(190,70,75));
+            icon.setBackgroundColor(income ? Color.rgb(225,246,233) : Color.rgb(253,232,232));
+            row.addView(icon, new LinearLayout.LayoutParams(38, 38));
+            LinearLayout details = new LinearLayout(requireContext());
+            details.setOrientation(LinearLayout.VERTICAL);
+            details.setPadding(10, 0, 4, 0);
+            TextView title = new TextView(requireContext());
+            title.setText(!TextUtils.isEmpty(payee) ? payee :
+                    (!TextUtils.isEmpty(category) ? category : account));
+            title.setTextColor(Color.rgb(35,48,70));
+            title.setTextSize(13);
+            title.setMaxLines(1);
+            details.addView(title);
+            TextView subtitle = new TextView(requireContext());
+            subtitle.setText((TextUtils.isEmpty(category) ? "অন্যান্য" : category) + "  •  " + date);
+            subtitle.setTextColor(Color.rgb(130,140,158));
+            subtitle.setTextSize(11);
+            details.addView(subtitle);
+            row.addView(details, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView value = new TextView(requireContext());
+            value.setText(mHideBalances ? "****" :
+                    (income ? "+" : "−") + mCurrencyService.getCurrencyFormatted(
+                            mCurrencyService.getBaseCurrencyId(), MoneyFactory.fromDouble(Math.abs(amount))));
+            value.setTextColor(income ? Color.rgb(35,140,83) : Color.rgb(190,70,75));
+            value.setTextSize(12);
+            value.setTypeface(null, android.graphics.Typeface.BOLD);
+            row.addView(value);
+            list.addView(row);
+            View divider = new View(requireContext());
+            divider.setBackgroundColor(Color.rgb(239,242,247));
+            list.addView(divider, new LinearLayout.LayoutParams(-1, 1));
+        }
+    }
+
+    private void refreshBackupStatus(View root) {
+        if (root == null) return;
+        TextView status = root.findViewById(R.id.textDashboardBackupStatus);
+        if (status == null) return;
+        long time = requireContext().getSharedPreferences("dashboard_preferences", 0)
+                .getLong("last_database_backup", 0);
+        if (time <= 0) status.setText("☁  এখনো কোনো ম্যানুয়াল ব্যাকআপ তৈরি হয়নি");
+        else status.setText("☁  সর্বশেষ ব্যাকআপ: " +
+                new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(new Date(time)));
+    }
+
+    private void createDashboardBackup() {
+        try {
+            File source = new File(new DatabaseManager(requireContext()).getDatabasePath());
+            if (!source.exists()) throw new java.io.IOException("Database file not found");
+            SQLiteDatabase checkpointDb = SQLiteDatabase.openDatabase(source.getAbsolutePath(),
+                    null, SQLiteDatabase.OPEN_READWRITE);
+            try {
+                Cursor checkpoint = checkpointDb.rawQuery("PRAGMA wal_checkpoint(FULL)", null);
+                if (checkpoint != null) checkpoint.close();
+            } finally {
+                checkpointDb.close();
+            }
+            File base = requireContext().getExternalFilesDir(null);
+            if (base == null) base = requireContext().getFilesDir();
+            File folder = new File(base, "backups");
+            if (!folder.exists() && !folder.mkdirs()) throw new java.io.IOException("Cannot create backup folder");
+            String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+            File destination = new File(folder, "MoneyManager_" + stamp + ".mmbak");
+            try (FileInputStream input = new FileInputStream(source);
+                 FileOutputStream output = new FileOutputStream(destination)) {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+                output.getFD().sync();
+            }
+            requireContext().getSharedPreferences("dashboard_preferences", 0).edit()
+                    .putLong("last_database_backup", System.currentTimeMillis())
+                    .putString("last_database_backup_path", destination.getAbsolutePath()).apply();
+            refreshBackupStatus(getView());
+            new UIHelper(requireContext()).showToast("ব্যাকআপ তৈরি হয়েছে: " + destination.getName());
+        } catch (Exception e) {
+            Timber.e(e, "Creating dashboard database backup");
+            new UIHelper(requireContext()).showToast("ব্যাকআপ তৈরি হয়নি: " + e.getMessage());
+        }
+    }
+
+    private static class DashboardDonutView extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final ArrayList<Float> values;
+        private final ArrayList<Integer> colors;
+        DashboardDonutView(android.content.Context context, ArrayList<Float> values, ArrayList<Integer> colors) {
+            super(context);
+            this.values = values;
+            this.colors = colors;
+        }
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float total = 0;
+            for (Float value : values) total += value;
+            if (total <= 0) return;
+            float size = Math.min(getWidth(), getHeight()) - 12;
+            RectF bounds = new RectF((getWidth()-size)/2, (getHeight()-size)/2,
+                    (getWidth()+size)/2, (getHeight()+size)/2);
+            float start = -90;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(19);
+            paint.setStrokeCap(Paint.Cap.BUTT);
+            for (int i = 0; i < values.size(); i++) {
+                float sweep = values.get(i) / total * 360f;
+                paint.setColor(colors.get(i));
+                canvas.drawArc(bounds, start, sweep, false, paint);
+                start += sweep;
+            }
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(Color.rgb(45,58,80));
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTextSize(11 * getResources().getDisplayMetrics().scaledDensity);
+            canvas.drawText("খরচ", getWidth()/2f, getHeight()/2f+4, paint);
+        }
+    }
+
     // Context menu
 
     /**
