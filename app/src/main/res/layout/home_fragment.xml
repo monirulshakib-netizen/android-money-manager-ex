@@ -1,174 +1,223 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2012-2018 The Android Money Manager Ex Project Team
-  ~
-  ~ This program is free software; you can redistribute it and/or
-  ~ modify it under the terms of the GNU General Public License
-  ~ as published by the Free Software Foundation; either version 3
-  ~ of the License, or (at your option) any later version.
-  ~
-  ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
-  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  ~ GNU General Public License for more details.
-  ~
-  ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
-  -->
-
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-              xmlns:app="http://schemas.android.com/apk/res-auto"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:animateLayoutChanges="true"
-              android:background="?attr/theme_background_color"
-              android:orientation="vertical">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/theme_background_color">
 
     <FrameLayout
         android:id="@+id/linearLayoutHome"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <LinearLayout
+        <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:animateLayoutChanges="true"
-            android:orientation="vertical"
-            android:visibility="visible">
+            android:fillViewport="true"
+            android:clipToPadding="false"
+            android:paddingBottom="88dp">
 
-            <androidx.cardview.widget.CardView
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_margin="@dimen/mmx_margin"
-                android:layout_weight="1"
-                android:animateLayoutChanges="true"
-                app:cardBackgroundColor="?attr/cardViewBackgroundColor"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/mmx_padding">
+                android:padding="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical">
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="14dp">
 
-                    <com.money.manager.ex.view.RobotoTextView
-                        android:id="@+id/textViewItem"
-                        style="?attr/headerTextViewStyle"
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:paddingLeft="10dp"
-                        android:text="@string/accounts"
-                        android:visibility="gone"
-                        android:paddingStart="10dp" />
+                        android:layout_weight="1"
+                        android:text="আমার মানি ম্যানেজার"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_gravity="center_horizontal"
-                        android:background="?attr/theme_background_color"/>
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="Notifications"
+                        android:src="@drawable/ic_notifications_black_24dp"
+                        android:visibility="gone" />
 
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_marginTop="10dp"
-                        android:layout_weight="1">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="16dp"
+                        android:contentDescription="Settings"
+                        android:src="@drawable/ic_settings_black_24dp"
+                        android:visibility="gone" />
+                </LinearLayout>
 
-                        <ExpandableListView
-                            android:id="@+id/listViewAccountBills"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:animateLayoutChanges="true"
-                            android:choiceMode="none"
-                            android:dividerHeight="1dp"
-                            android:groupIndicator="@null"
-                            android:visibility="gone"/>
-
-                        <ProgressBar
-                            android:id="@+id/progressAccountBills"
-                            style="?android:attr/progressBarStyleLarge"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:visibility="visible"/>
-                    </FrameLayout>
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:cardBackgroundColor="#2457C5">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:visibility="gone">
+                        android:orientation="vertical"
+                        android:padding="20dp">
 
-                        <com.money.manager.ex.view.RobotoTextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/summary"
-                            android:textStyle="bold"/>
-
-                        <com.money.manager.ex.view.RobotoTextView
-                            android:id="@+id/textViewTotalAccounts"
+                        <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="end"
-                            android:textStyle="bold"/>
+                            android:text="মোট ব্যালেন্স"
+                            android:textColor="#DCE7FF"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/textViewTotalAccounts"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="—"
+                            android:textColor="#FFFFFF"
+                            android:textSize="29sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="সব অ্যাকাউন্টের বর্তমান মোট"
+                            android:textColor="#DCE7FF"
+                            android:textSize="12sp" />
                     </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
+                </androidx.cardview.widget.CardView>
 
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/mmx_margin"
-                app:cardBackgroundColor="?attr/cardViewBackgroundColor"
-                android:layout_marginLeft="@dimen/mmx_margin"
-                android:layout_marginRight="@dimen/mmx_margin"
-                android:padding="@dimen/mmx_padding"
-                android:onClick="onClickCardViewIncomesVsExpenses"
-                android:layout_marginStart="@dimen/mmx_margin"
-                android:layout_marginEnd="@dimen/mmx_margin">
-
-            <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:animateLayoutChanges="true"
-                    android:orientation="vertical">
+                    android:layout_marginBottom="8dp"
+                    android:text="এই মাসের সারাংশ"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
-                    <com.money.manager.ex.view.RobotoTextView
-                        style="?attr/headerTextViewStyle"
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:cardBackgroundColor="?attr/cardViewBackgroundColor">
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginLeft="2dp"
-                        android:layout_marginRight="2dp"
-                        android:text="@string/income_vs_expenses_current_month"
-                        android:maxLines="1"
-                        android:layout_marginEnd="2dp"
-                        android:layout_marginStart="2dp" />
+                        android:orientation="vertical"
+                        android:padding="12dp">
 
-                    <include layout="@layout/merge_main_footer_income_expenses"/>
+                        <include layout="@layout/merge_main_footer_income_expenses" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="দ্রুত যোগ"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/buttonQuickIncome"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:text="＋ আয়"
+                        android:textAllCaps="false" />
+
+                    <Button
+                        android:id="@+id/buttonQuickExpense"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1"
+                        android:text="− ব্যয়"
+                        android:textAllCaps="false" />
+
+                    <Button
+                        android:id="@+id/buttonQuickTransfer"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1"
+                        android:text="⇄ ট্রান্সফার"
+                        android:textAllCaps="false" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
-        </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="আমার অ্যাকাউন্ট"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="180dp">
+
+                    <ExpandableListView
+                        android:id="@+id/listViewAccountBills"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:animateLayoutChanges="true"
+                        android:choiceMode="none"
+                        android:dividerHeight="1dp"
+                        android:groupIndicator="@null"
+                        android:visibility="gone" />
+
+                    <ProgressBar
+                        android:id="@+id/progressAccountBills"
+                        style="?android:attr/progressBarStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:visibility="visible" />
+                </FrameLayout>
+            </LinearLayout>
+        </ScrollView>
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fab"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|end"
-            android:layout_marginLeft="16dp"
-            android:layout_marginRight="16dp"
-            android:layout_marginBottom="@dimen/fab_margin_bottom_home_fragment"
-            android:contentDescription="TODO"
+            android:layout_margin="16dp"
+            android:contentDescription="Add transaction"
             android:src="@drawable/ic_action_add_dark"
             app:backgroundTint="@color/md_accent"
             app:rippleColor="@color/md_primary_dark" />
-            android:layout_marginEnd="16dp"
-            android:layout_marginStart="16dp" />
     </FrameLayout>
 
     <include
         android:id="@+id/linearLayoutWelcome"
         layout="@layout/welcome_layout"
-        android:visibility="gone"/>
-
+        android:visibility="gone" />
 </LinearLayout>
