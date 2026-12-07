@@ -267,6 +267,7 @@ public class HomeFragment
         if (type != null) {
             IntentDataParameters params = new IntentDataParameters();
             params.transactionType = type;
+            params.amount = MoneyFactory.fromString("0");
             intent.setData(params.toUri());
         }
         startActivity(intent);
