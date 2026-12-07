@@ -20,6 +20,10 @@ import android.animation.ObjectAnimator;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -73,6 +77,8 @@ import com.money.manager.ex.core.database.DatabaseManager;
 import com.money.manager.ex.currency.CurrencyService;
 import com.money.manager.ex.database.QueryAccountBills;
 import com.money.manager.ex.database.QueryReportIncomeVsExpenses;
+import com.money.manager.ex.database.QueryMobileData;
+import com.money.manager.ex.database.SQLDataSet;
 import com.money.manager.ex.datalayer.AccountRepository;
 import com.money.manager.ex.datalayer.InfoRepositorySql;
 import com.money.manager.ex.datalayer.Select;
@@ -97,6 +103,12 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
 import java.nio.file.Paths;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -125,6 +137,9 @@ public class HomeFragment
 //    private static final long LOADER_USER_NAME = 1;
     private static final int LOADER_ACCOUNT_BILLS = 2;
     private static final int LOADER_INCOME_EXPENSES = 4;
+    private static final int LOADER_DASHBOARD_CATEGORIES = 5;
+    private static final int LOADER_DASHBOARD_RECENT = 6;
+    private String dashboardPeriod = "month";
 
     private static final String TAG_BALANCE_ACCOUNT = "HomeFragment:BalanceAccount";
     private static final String STATE_HIDE_BALANCES = "HomeFragment:HideBalances";
@@ -144,7 +159,7 @@ public class HomeFragment
     private TextView txtTotalAccounts, txtFooterSummary, txtFooterSummaryReconciled;
     private ProgressBar prgAccountBills;
     private FloatingActionButton mFloatingActionButton;
-    private ActivityResultLauncher<String> profileImagePicker;
+    private ActivityResultLauncher<String[]> profileImagePicker;
 
     /**
      * List of account types in lowercase (i.e. checking, investment, ...)
@@ -169,12 +184,13 @@ public class HomeFragment
 
         refreshSettings();
 
-        profileImagePicker = registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+        profileImagePicker = registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
             if (uri != null && getView() != null) {
-                getView().findViewById(R.id.imageDashboardProfile).setTag(uri.toString());
-                android.widget.ImageView avatar = getView().findViewById(R.id.imageDashboardProfile);
+                try { requireContext().getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION); }
+                catch (SecurityException ignored) { }
+                ImageView avatar = getView().findViewById(R.id.imageDashboardProfile);
                 avatar.setImageURI(uri);
-                avatar.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+                avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
                 requireContext().getSharedPreferences("dashboard_preferences", 0)
                         .edit().putString("profile_image_uri", uri.toString()).apply();
             }
@@ -276,7 +292,12 @@ public class HomeFragment
             catch (Exception ignored) { }
         }
         View editProfile = view.findViewById(R.id.buttonEditProfile);
-        if (editProfile != null) editProfile.setOnClickListener(v -> profileImagePicker.launch("image/*"));
+        if (editProfile != null) editProfile.setOnClickListener(v -> profileImagePicker.launch(new String[]{"image/*"}));
+
+        setupDashboardDateFilters(view);
+        refreshBackupStatus(view);
+        View backupButton = view.findViewById(R.id.buttonDashboardBackup);
+        if (backupButton != null) backupButton.setOnClickListener(v -> createDashboardBackup());
 
         View settings = view.findViewById(R.id.buttonDashboardSettings);
         if (settings != null) settings.setOnClickListener(v ->
@@ -388,22 +409,25 @@ public class HomeFragment
                 break;
 
             case LOADER_INCOME_EXPENSES:
-                // todo: Get custom period. pref_income_expense_footer_period
-//                String period = new AppSettings(getContext()).getBehaviourSettings().getIncomeExpensePeriod();
-//                String transactionsFilter = generator.getWhereClauseForPeriod(period);
-//                report.filterTransactionsSource(transactionsFilter);
-
-                String whereStatement =
-                    IncomeVsExpenseReportEntity.Month + "="
-                    + (Calendar.getInstance().get(Calendar.MONTH) + 1) +
-                        " AND " +
-                        IncomeVsExpenseReportEntity.YEAR + "=" +
-                            Calendar.getInstance().get(Calendar.YEAR);
-
-                QueryReportIncomeVsExpenses report = new QueryReportIncomeVsExpenses(getActivity());
-                query = new Select(report.getAllColumns())
-                        .where(whereStatement);
-                result = new MmxCursorLoader(getActivity(), report.getUri(), query);
+                QueryMobileData summaryData = new QueryMobileData(getActivity());
+                String summarySql = "SELECT COALESCE(SUM(CASE WHEN TransactionType='Deposit' THEN AmountBaseConvRate ELSE 0 END),0) AS Income, " +
+                        "COALESCE(SUM(CASE WHEN TransactionType='Withdrawal' THEN AmountBaseConvRate ELSE 0 END),0) AS Expenses FROM " +
+                        summaryData.getSource() + " WHERE Status<>'V' AND " + dashboardDateWhere();
+                result = new MmxCursorLoader(getActivity(), new SQLDataSet().getUri(), new Select().where(summarySql));
+                break;
+            case LOADER_DASHBOARD_CATEGORIES:
+                QueryMobileData categoryData = new QueryMobileData(getActivity());
+                String categorySql = "SELECT COALESCE(NULLIF(Category,''),'অন্যান্য') AS Category, SUM(ABS(AmountBaseConvRate)) AS TOTAL FROM " +
+                        categoryData.getSource() + " WHERE Status<>'V' AND TransactionType='Withdrawal' AND " +
+                        dashboardDateWhere() + " GROUP BY Category ORDER BY TOTAL DESC LIMIT 6";
+                result = new MmxCursorLoader(getActivity(), new SQLDataSet().getUri(), new Select().where(categorySql));
+                break;
+            case LOADER_DASHBOARD_RECENT:
+                QueryMobileData recentData = new QueryMobileData(getActivity());
+                String recentSql = "SELECT ID AS _id, Date, Category, PayeeName, AccountName, AmountBaseConvRate, TransactionType, Notes FROM " +
+                        recentData.getSource() + " WHERE Status<>'V' AND " + dashboardDateWhere() +
+                        " ORDER BY date(Date) DESC, ID DESC LIMIT 6";
+                result = new MmxCursorLoader(getActivity(), new SQLDataSet().getUri(), new Select().where(recentSql));
                 break;
 
             default:
@@ -477,6 +501,12 @@ public class HomeFragment
                     animationExpenses.setInterpolator(new DecelerateInterpolator());
                     animationExpenses.start();
                 }
+                break;
+            case LOADER_DASHBOARD_CATEGORIES:
+                renderDashboardCategories(data);
+                break;
+            case LOADER_DASHBOARD_RECENT:
+                renderDashboardRecent(data);
                 break;
         }
 
@@ -691,6 +721,8 @@ public class HomeFragment
         loadUsername();
         loaderManager.restartLoader(LOADER_ACCOUNT_BILLS, null, this);
         loaderManager.restartLoader(LOADER_INCOME_EXPENSES, null, this);
+        loaderManager.restartLoader(LOADER_DASHBOARD_CATEGORIES, null, this);
+        loaderManager.restartLoader(LOADER_DASHBOARD_RECENT, null, this);
     }
 
     public void startBalanceAccount(QueryAccountBills account) {
