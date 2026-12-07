@@ -121,17 +121,10 @@
                         android:text="সময়:"
                         android:textColor="#64718B"
                         android:textSize="13sp" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="32dp"
-                        android:layout_marginStart="8dp"
-                        android:gravity="center"
-                        android:paddingStart="13dp"
-                        android:paddingEnd="13dp"
-                        android:background="#DCE8FF"
-                        android:text="দিন  |  সপ্তাহ  |  মাস  |  বছর"
-                        android:textColor="#2457C5"
-                        android:textSize="12sp" />
+                    <Button android:id="@+id/filterDashboardDay" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginStart="4dp" android:minWidth="0dp" android:text="দিন" android:textAllCaps="false" android:textSize="11sp" />
+                    <Button android:id="@+id/filterDashboardWeek" android:layout_width="wrap_content" android:layout_height="36dp" android:minWidth="0dp" android:text="সপ্তাহ" android:textAllCaps="false" android:textSize="11sp" />
+                    <Button android:id="@+id/filterDashboardMonth" android:layout_width="wrap_content" android:layout_height="36dp" android:minWidth="0dp" android:text="মাস" android:textAllCaps="false" android:textSize="11sp" />
+                    <Button android:id="@+id/filterDashboardYear" android:layout_width="wrap_content" android:layout_height="36dp" android:minWidth="0dp" android:text="বছর" android:textAllCaps="false" android:textSize="11sp" />
                 </LinearLayout>
 
                 <androidx.cardview.widget.CardView
@@ -274,27 +267,9 @@
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
                     app:cardBackgroundColor="#FFFFFF">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="horizontal"
-                        android:padding="18dp">
-                        <TextView
-                            android:layout_width="104dp"
-                            android:layout_height="104dp"
-                            android:gravity="center"
-                            android:text="◉"
-                            android:textColor="#79C9A1"
-                            android:textSize="76sp" />
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:paddingStart="12dp"
-                            android:text="ক্যাটাগরি অনুযায়ী খরচের চার্ট\nলেনদেন যোগ হলে এখানে বিশ্লেষণ দেখাবে"
-                            android:textColor="#75819A"
-                            android:textSize="13sp" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+                        <FrameLayout android:id="@+id/dashboardDonutContainer" android:layout_width="132dp" android:layout_height="132dp" />
+                        <LinearLayout android:id="@+id/dashboardCategoryLegend" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:paddingStart="12dp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -313,25 +288,13 @@
                     app:cardCornerRadius="16dp"
                     app:cardElevation="1dp"
                     app:cardBackgroundColor="#FFFFFF">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="18dp"
-                        android:text="সাম্প্রতিক লেনদেনের তালিকা পরবর্তী ধাপে যুক্ত হবে"
-                        android:textColor="#75819A"
-                        android:textSize="13sp" />
+                    <LinearLayout android:id="@+id/dashboardRecentTransactions" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" />
                 </androidx.cardview.widget.CardView>
 
-                <TextView
-                    android:id="@+id/textDashboardBackupStatus"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="14dp"
-                    android:background="#E8EEF9"
-                    android:padding="13dp"
-                    android:text="☁  ব্যাকআপ: সর্বশেষ ব্যাকআপের তথ্য পাওয়া যায়নি"
-                    android:textColor="#52617D"
-                    android:textSize="12sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:background="#E8EEF9" android:gravity="center_vertical" android:orientation="horizontal" android:padding="10dp">
+                    <TextView android:id="@+id/textDashboardBackupStatus" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="☁  ব্যাকআপের তথ্য" android:textColor="#52617D" android:textSize="12sp" />
+                    <Button android:id="@+id/buttonDashboardBackup" android:layout_width="wrap_content" android:layout_height="40dp" android:text="এখন ব্যাকআপ" android:textAllCaps="false" android:textSize="11sp" />
+                </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
