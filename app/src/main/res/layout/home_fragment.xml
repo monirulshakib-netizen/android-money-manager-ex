@@ -41,20 +41,6 @@
                         android:textSize="22sp"
                         android:textStyle="bold" />
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="Notifications"
-                        android:src="@drawable/ic_notifications_black_24dp"
-                        android:visibility="gone" />
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="16dp"
-                        android:contentDescription="Settings"
-                        android:src="@drawable/ic_settings_black_24dp"
-                        android:visibility="gone" />
                 </LinearLayout>
 
                 <androidx.cardview.widget.CardView
