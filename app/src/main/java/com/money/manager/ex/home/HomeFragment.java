@@ -234,18 +234,48 @@ public class HomeFragment
         View quickIncome = view.findViewById(R.id.buttonQuickIncome);
         View quickExpense = view.findViewById(R.id.buttonQuickExpense);
         View quickTransfer = view.findViewById(R.id.buttonQuickTransfer);
-        if (quickIncome != null) quickIncome.setOnClickListener(v -> startNewTransaction());
-        if (quickExpense != null) quickExpense.setOnClickListener(v -> startNewTransaction());
-        if (quickTransfer != null) quickTransfer.setOnClickListener(v -> startNewTransaction());
+        if (quickIncome != null) quickIncome.setOnClickListener(v -> startNewTransaction(TransactionTypes.Deposit));
+        if (quickExpense != null) quickExpense.setOnClickListener(v -> startNewTransaction(TransactionTypes.Withdrawal));
+        if (quickTransfer != null) quickTransfer.setOnClickListener(v -> startNewTransaction(TransactionTypes.Transfer));
+
+        View balanceVisibility = view.findViewById(R.id.buttonBalanceVisibility);
+        if (balanceVisibility != null) {
+            updateBalanceVisibilityButton(balanceVisibility);
+            balanceVisibility.setOnClickListener(v -> {
+                mHideBalances = !mHideBalances;
+                mHideBalancesSetManually = true;
+                updateBalanceVisibilityButton(v);
+                startLoaders();
+            });
+        }
+
+        View searchButton = view.findViewById(R.id.buttonDashboardSearch);
+        if (searchButton != null) searchButton.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), SearchActivity.class)));
 
         return view;
     }
 
     private void startNewTransaction() {
+        startNewTransaction(null);
+    }
+
+    private void startNewTransaction(@Nullable TransactionTypes type) {
         Intent intent = new Intent(getActivity(), CheckingTransactionEditActivity.class);
         intent.putExtra(EditTransactionActivityConstants.KEY_TRANS_SOURCE, "HomeFragment.java");
         intent.setAction(Intent.ACTION_INSERT);
+        if (type != null) {
+            IntentDataParameters params = new IntentDataParameters();
+            params.transactionType = type;
+            intent.setData(params.toUri());
+        }
         startActivity(intent);
+    }
+
+    private void updateBalanceVisibilityButton(View button) {
+        if (button instanceof Button) {
+            ((Button) button).setText(mHideBalances ? "◉ দেখান" : "◎ লুকান");
+        }
     }
 
     @Override
