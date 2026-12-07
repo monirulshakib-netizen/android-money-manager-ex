@@ -615,6 +615,7 @@ public class EditTransactionCommonFunctions {
         titleRow.addView(close, new LinearLayout.LayoutParams(dp(42), dp(42)));
         panel.addView(titleRow);
 
+        final AlertDialog dialog = new AlertDialog.Builder(getContext()).create();
         ScrollView scroll = new ScrollView(getContext());
         GridLayout grid = new GridLayout(getContext());
         grid.setColumnCount(3);
@@ -651,7 +652,6 @@ public class EditTransactionCommonFunctions {
         scroll.addView(grid);
         panel.addView(scroll, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, dp(300)));
-        AlertDialog dialog = new AlertDialog.Builder(getContext()).create();
         close.setOnClickListener(v -> dialog.dismiss());
         edit.setOnClickListener(v -> {
             dialog.dismiss();
