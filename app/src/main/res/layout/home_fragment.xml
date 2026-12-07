@@ -184,7 +184,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="এই মাসের সারাংশ"
+                    android:text="নির্বাচিত সময়ের সারাংশ"
                     android:textColor="#17233D"
                     android:textSize="17sp"
                     android:textStyle="bold" />
