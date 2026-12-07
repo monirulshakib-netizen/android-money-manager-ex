@@ -21,6 +21,20 @@ import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.ContentResolver;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.Window;
+import android.widget.Button;
+import android.widget.GridLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import com.money.manager.ex.nestedcategory.NestedCategoryEntity;
+import com.money.manager.ex.nestedcategory.QueryNestedCategory;
+import java.util.List;
+
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
@@ -557,17 +571,133 @@ public class EditTransactionCommonFunctions {
 
         this.viewHolder.categoryTextView.setOnClickListener(v -> {
             if (!isSplitSelected()) {
-                // select first category.
-                Intent intent = new Intent(getActivity(), CategoryListActivity.class);
-                intent.setAction(Intent.ACTION_PICK);
-                activity.launchActivityForResult(intent, RequestCodes.CATEGORY);
+                showCategoryGridPicker();
             } else {
-                // select split categories.
                 showSplitCategoriesForm(mSplitCategoryEntityName);
             }
-
-            // Results are handled by the parent activity.
         });
+    }
+
+    /**
+     * Compact three-column category picker styled after the supplied mobile reference.
+     * Selection is written to the same transaction entity used by the original editor.
+     */
+    private void showCategoryGridPicker() {
+        QueryNestedCategory query = new QueryNestedCategory(getContext());
+        List<NestedCategoryEntity> categories = query.getNestedCategoryEntities(
+                QueryNestedCategory.ACTIVE + " = 1", QueryNestedCategory.CATEGNAME);
+
+        LinearLayout panel = new LinearLayout(getContext());
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(0, dp(10), 0, dp(8));
+        panel.setBackgroundColor(Color.rgb(38, 39, 43));
+
+        LinearLayout titleRow = new LinearLayout(getContext());
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        titleRow.setPadding(dp(18), dp(8), dp(12), dp(12));
+        TextView title = new TextView(getContext());
+        title.setText("Category");
+        title.setTextColor(Color.WHITE);
+        title.setTextSize(18);
+        title.setTypeface(null, Typeface.BOLD);
+        titleRow.addView(title, new LinearLayout.LayoutParams(0, dp(42), 1));
+        TextView edit = new TextView(getContext());
+        edit.setText("✎");
+        edit.setTextSize(25);
+        edit.setTextColor(Color.LTGRAY);
+        edit.setGravity(Gravity.CENTER);
+        titleRow.addView(edit, new LinearLayout.LayoutParams(dp(48), dp(42)));
+        TextView close = new TextView(getContext());
+        close.setText("×");
+        close.setTextSize(28);
+        close.setTextColor(Color.LTGRAY);
+        close.setGravity(Gravity.CENTER);
+        titleRow.addView(close, new LinearLayout.LayoutParams(dp(42), dp(42)));
+        panel.addView(titleRow);
+
+        ScrollView scroll = new ScrollView(getContext());
+        GridLayout grid = new GridLayout(getContext());
+        grid.setColumnCount(3);
+        grid.setBackgroundColor(Color.rgb(48, 49, 54));
+        for (NestedCategoryEntity category : categories) {
+            TextView item = new TextView(getContext());
+            String name = category.getCategoryName();
+            item.setText(categoryEmoji(name) + " " + name);
+            item.setTextColor(Color.WHITE);
+            item.setTextSize(14);
+            item.setGravity(Gravity.CENTER);
+            item.setPadding(dp(5), dp(12), dp(5), dp(12));
+            item.setMaxLines(2);
+            item.setMinHeight(dp(62));
+            GradientDrawable border = new GradientDrawable();
+            border.setColor(Color.rgb(39, 40, 45));
+            border.setStroke(dp(1), Color.rgb(63, 64, 69));
+            item.setBackground(border);
+            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
+            lp.width = 0;
+            lp.height = dp(72);
+            lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+            lp.setMargins(0, 0, 0, 0);
+            grid.addView(item, lp);
+            item.setOnClickListener(v -> {
+                transactionEntity.setCategoryId(category.getCategoryId());
+                categoryName = category.getCategoryName();
+                subCategoryName = "";
+                displayCategoryName();
+                setDirty(true);
+                dialog.dismiss();
+            });
+        }
+        scroll.addView(grid);
+        panel.addView(scroll, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(300)));
+        AlertDialog dialog = new AlertDialog.Builder(getContext()).create();
+        close.setOnClickListener(v -> dialog.dismiss());
+        edit.setOnClickListener(v -> {
+            dialog.dismiss();
+            Intent intent = new Intent(getActivity(), CategoryListActivity.class);
+            intent.setAction(Intent.ACTION_EDIT);
+            activity.launchActivityForResult(intent, RequestCodes.CATEGORY);
+        });
+        dialog.setView(panel);
+        dialog.setOnShowListener(d -> {
+            Window window = dialog.getWindow();
+            if (window != null) {
+                window.setBackgroundDrawableResource(android.R.color.transparent);
+                window.setGravity(Gravity.BOTTOM);
+                window.setLayout(LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+            }
+        });
+        dialog.show();
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawableResource(android.R.color.transparent);
+            window.setGravity(Gravity.BOTTOM);
+            window.setLayout(LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+        }
+    }
+
+    private int dp(float value) {
+        return (int) (value * getContext().getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    private String categoryEmoji(String name) {
+        String value = name == null ? "" : name.toLowerCase(java.util.Locale.ROOT);
+        if (value.contains("food") || value.contains("খাবার")) return "🍲";
+        if (value.contains("transport") || value.contains("travel") || value.contains("যাতায়াত")) return "🚕";
+        if (value.contains("social")) return "🧑‍🤝‍🧑";
+        if (value.contains("pet")) return "🐶";
+        if (value.contains("culture")) return "🖼️";
+        if (value.contains("house") || value.contains("বাসা")) return "🪑";
+        if (value.contains("apparel") || value.contains("clothes")) return "👔";
+        if (value.contains("beauty")) return "💄";
+        if (value.contains("health")) return "🧘";
+        if (value.contains("education")) return "📙";
+        if (value.contains("gift")) return "🎁";
+        if (value.contains("income") || value.contains("salary")) return "💼";
+        return "📁";
     }
 
     /**
