@@ -18,6 +18,7 @@ package com.money.manager.ex.home;
 
 import android.animation.ObjectAnimator;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.net.Uri;
@@ -40,6 +41,8 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -141,6 +144,7 @@ public class HomeFragment
     private TextView txtTotalAccounts, txtFooterSummary, txtFooterSummaryReconciled;
     private ProgressBar prgAccountBills;
     private FloatingActionButton mFloatingActionButton;
+    private ActivityResultLauncher<String> profileImagePicker;
 
     /**
      * List of account types in lowercase (i.e. checking, investment, ...)
@@ -164,6 +168,17 @@ public class HomeFragment
         mCurrencyService = new CurrencyService(getActivity().getApplicationContext());
 
         refreshSettings();
+
+        profileImagePicker = registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
+            if (uri != null && getView() != null) {
+                getView().findViewById(R.id.imageDashboardProfile).setTag(uri.toString());
+                android.widget.ImageView avatar = getView().findViewById(R.id.imageDashboardProfile);
+                avatar.setImageURI(uri);
+                avatar.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+                requireContext().getSharedPreferences("dashboard_preferences", 0)
+                        .edit().putString("profile_image_uri", uri.toString()).apply();
+            }
+        });
 
         // The fragment is using a custom option in the actionbar menu.
         // setHasOptionsMenu(true);
@@ -252,6 +267,29 @@ public class HomeFragment
         View searchButton = view.findViewById(R.id.buttonDashboardSearch);
         if (searchButton != null) searchButton.setOnClickListener(v ->
                 startActivity(new Intent(getActivity(), SearchActivity.class)));
+
+        View profile = view.findViewById(R.id.imageDashboardProfile);
+        String savedProfile = requireContext().getSharedPreferences("dashboard_preferences", 0)
+                .getString("profile_image_uri", null);
+        if (savedProfile != null) {
+            try { ((ImageView) profile).setImageURI(Uri.parse(savedProfile)); }
+            catch (Exception ignored) { }
+        }
+        View editProfile = view.findViewById(R.id.buttonEditProfile);
+        if (editProfile != null) editProfile.setOnClickListener(v -> profileImagePicker.launch("image/*"));
+
+        View settings = view.findViewById(R.id.buttonDashboardSettings);
+        if (settings != null) settings.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), SettingsActivity.class)));
+
+        View navTransactions = view.findViewById(R.id.navDashboardTransactions);
+        if (navTransactions != null) navTransactions.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), SearchActivity.class)));
+        View navAdd = view.findViewById(R.id.navDashboardAdd);
+        if (navAdd != null) navAdd.setOnClickListener(v -> startNewTransaction());
+        View navMore = view.findViewById(R.id.navDashboardMore);
+        if (navMore != null) navMore.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), SettingsActivity.class)));
 
         return view;
     }
