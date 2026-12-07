@@ -546,18 +546,26 @@ public class HomeFragment
     // End menu.
 
     @Override
+    public void onPause() {
+        FragmentActivity parent = getActivity();
+        if (parent instanceof AppCompatActivity) {
+            AppCompatActivity activity = (AppCompatActivity) parent;
+            if (activity.getSupportActionBar() != null) activity.getSupportActionBar().show();
+        }
+        super.onPause();
+    }
+
+    @Override
     public void onResume() {
         super.onResume();
 
         refreshSettings();
 
-        // Toolbar
+        // The redesigned dashboard owns its complete header; hide the legacy green app bar.
         FragmentActivity parent = getActivity();
         if (parent instanceof AppCompatActivity) {
             AppCompatActivity activity = (AppCompatActivity) getActivity();
-
-            // show title
-            Objects.requireNonNull(activity.getSupportActionBar()).setDisplayShowTitleEnabled(true);
+            if (activity.getSupportActionBar() != null) activity.getSupportActionBar().hide();
 
             String dbPath = new AppSettings(activity).getDatabaseSettings().getDatabasePath();
             if (dbPath != null && !dbPath.isEmpty()) {
@@ -601,16 +609,45 @@ public class HomeFragment
 
     private void bindPeriodButton(View root, int id, String period) {
         View button = root.findViewById(id);
-        if (button != null) button.setOnClickListener(v -> {
-            dashboardPeriod = period;
-            requireContext().getSharedPreferences("dashboard_preferences", 0)
-                    .edit().putString("dashboard_period", period).apply();
-            updatePeriodButtonStyles(root);
-            LoaderManager manager = getLoaderManager();
-            manager.restartLoader(LOADER_INCOME_EXPENSES, null, this);
-            manager.restartLoader(LOADER_DASHBOARD_CATEGORIES, null, this);
-            manager.restartLoader(LOADER_DASHBOARD_RECENT, null, this);
-        });
+        if (button == null) return;
+        if (id == R.id.filterDashboardMonth) {
+            button.setOnClickListener(v -> {
+                android.widget.PopupMenu menu = new android.widget.PopupMenu(requireContext(), button);
+                menu.getMenu().add(0, 1, 0, "আজ");
+                menu.getMenu().add(0, 2, 1, "এই সপ্তাহ");
+                menu.getMenu().add(0, 3, 2, "এই মাস");
+                menu.getMenu().add(0, 4, 3, "এই বছর");
+                menu.setOnMenuItemClickListener(item -> {
+                    String selected = item.getItemId() == 1 ? "day" :
+                            item.getItemId() == 2 ? "week" :
+                            item.getItemId() == 4 ? "year" : "month";
+                    dashboardPeriod = selected;
+                    button.setText(item.getTitle() + " ▾");
+                    requireContext().getSharedPreferences("dashboard_preferences", 0)
+                            .edit().putString("dashboard_period", selected).apply();
+                    restartDashboardPeriodLoaders(root);
+                    return true;
+                });
+                menu.show();
+            });
+        } else {
+            button.setOnClickListener(v -> setDashboardPeriod(root, period));
+        }
+    }
+
+    private void setDashboardPeriod(View root, String period) {
+        dashboardPeriod = period;
+        requireContext().getSharedPreferences("dashboard_preferences", 0)
+                .edit().putString("dashboard_period", period).apply();
+        restartDashboardPeriodLoaders(root);
+    }
+
+    private void restartDashboardPeriodLoaders(View root) {
+        updatePeriodButtonStyles(root);
+        LoaderManager manager = getLoaderManager();
+        manager.restartLoader(LOADER_INCOME_EXPENSES, null, this);
+        manager.restartLoader(LOADER_DASHBOARD_CATEGORIES, null, this);
+        manager.restartLoader(LOADER_DASHBOARD_RECENT, null, this);
     }
 
     private void updatePeriodButtonStyles(View root) {
