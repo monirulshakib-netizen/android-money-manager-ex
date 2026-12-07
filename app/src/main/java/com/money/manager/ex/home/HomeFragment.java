@@ -229,17 +229,23 @@ public class HomeFragment
         prgAccountBills = view.findViewById(R.id.progressAccountBills);
 
         mFloatingActionButton = view.findViewById(R.id.fab);
-        mFloatingActionButton.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), CheckingTransactionEditActivity.class);
-                intent.putExtra(EditTransactionActivityConstants.KEY_TRANS_SOURCE, "HomeFragment.java");
-                intent.setAction(Intent.ACTION_INSERT);
-                startActivity(intent);
-            }
-        });
+        mFloatingActionButton.setOnClickListener(v -> startNewTransaction());
+
+        View quickIncome = view.findViewById(R.id.buttonQuickIncome);
+        View quickExpense = view.findViewById(R.id.buttonQuickExpense);
+        View quickTransfer = view.findViewById(R.id.buttonQuickTransfer);
+        if (quickIncome != null) quickIncome.setOnClickListener(v -> startNewTransaction());
+        if (quickExpense != null) quickExpense.setOnClickListener(v -> startNewTransaction());
+        if (quickTransfer != null) quickTransfer.setOnClickListener(v -> startNewTransaction());
 
         return view;
+    }
+
+    private void startNewTransaction() {
+        Intent intent = new Intent(getActivity(), CheckingTransactionEditActivity.class);
+        intent.putExtra(EditTransactionActivityConstants.KEY_TRANS_SOURCE, "HomeFragment.java");
+        intent.setAction(Intent.ACTION_INSERT);
+        startActivity(intent);
     }
 
     @Override
