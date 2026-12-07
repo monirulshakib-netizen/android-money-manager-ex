@@ -31,13 +31,13 @@
                     android:orientation="horizontal"
                     android:paddingBottom="14dp">
 
-                    <TextView
+                    <ImageView
+                        android:id="@+id/imageDashboardProfile"
                         android:layout_width="44dp"
                         android:layout_height="44dp"
-                        android:gravity="center"
                         android:background="#DCE8FF"
-                        android:text="👤"
-                        android:textSize="23sp" />
+                        android:contentDescription="Profile photo"
+                        android:src="@android:drawable/ic_menu_camera" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -68,12 +68,21 @@
                         android:src="@android:drawable/ic_dialog_info"
                         app:tint="#50617F" />
                     <ImageButton
+                        android:id="@+id/buttonDashboardSettings"
                         android:layout_width="42dp"
                         android:layout_height="42dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="Settings"
                         android:src="@android:drawable/ic_menu_preferences"
                         app:tint="#50617F" />
+                    <ImageButton
+                        android:id="@+id/buttonEditProfile"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Change profile photo"
+                        android:src="@android:drawable/ic_menu_camera"
+                        app:tint="#2457C5" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -324,6 +333,63 @@
                     android:textColor="#52617D"
                     android:textSize="12sp" />
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="6dp"
+                android:background="#FFFFFF"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:elevation="6dp">
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="⌂\nহোম"
+                    android:textAllCaps="false"
+                    android:textSize="11sp"
+                    android:backgroundTint="#E8EEFA"
+                    android:textColor="#2457C5" />
+                <Button
+                    android:id="@+id/navDashboardTransactions"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="☷\nলেনদেন"
+                    android:textAllCaps="false"
+                    android:textSize="11sp"
+                    android:backgroundTint="#FFFFFF"
+                    android:textColor="#64718B" />
+                <Button
+                    android:id="@+id/navDashboardAdd"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="＋\nযোগ"
+                    android:textAllCaps="false"
+                    android:textSize="11sp"
+                    android:backgroundTint="#FFFFFF"
+                    android:textColor="#64718B" />
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="▥\nরিপোর্ট"
+                    android:textAllCaps="false"
+                    android:textSize="11sp"
+                    android:backgroundTint="#FFFFFF"
+                    android:textColor="#64718B" />
+                <Button
+                    android:id="@+id/navDashboardMore"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="•••\nআরও"
+                    android:textAllCaps="false"
+                    android:textSize="11sp"
+                    android:backgroundTint="#FFFFFF"
+                    android:textColor="#64718B" />
+            </LinearLayout>
                 <ExpandableListView
                     android:id="@+id/listViewAccountBills"
                     android:layout_width="match_parent"
