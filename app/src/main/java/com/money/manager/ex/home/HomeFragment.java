@@ -629,7 +629,7 @@ public class HomeFragment
                             item.getItemId() == 2 ? "week" :
                             item.getItemId() == 4 ? "year" : "month";
                     dashboardPeriod = selected;
-                    button.setText(item.getTitle() + " ▾");
+                    if (button instanceof Button) ((Button) button).setText(item.getTitle() + " ▾");
                     requireContext().getSharedPreferences("dashboard_preferences", 0)
                             .edit().putString("dashboard_period", selected).apply();
                     restartDashboardPeriodLoaders(root);
