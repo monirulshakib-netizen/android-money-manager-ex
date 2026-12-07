@@ -604,6 +604,13 @@ public class HomeFragment
         bindPeriodButton(root, R.id.filterDashboardWeek, "week");
         bindPeriodButton(root, R.id.filterDashboardMonth, "month");
         bindPeriodButton(root, R.id.filterDashboardYear, "year");
+        Button periodButton = root.findViewById(R.id.filterDashboardMonth);
+        if (periodButton != null) {
+            String label = "month".equals(dashboardPeriod) ? "এই মাস" :
+                    "day".equals(dashboardPeriod) ? "আজ" :
+                    "week".equals(dashboardPeriod) ? "এই সপ্তাহ" : "এই বছর";
+            periodButton.setText(label + " ▾");
+        }
         updatePeriodButtonStyles(root);
     }
 
