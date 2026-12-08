@@ -95,6 +95,8 @@ public class CheckingTransactionEditActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edit_checking_account_transaction);
+        getWindow().setStatusBarColor(android.graphics.Color.rgb(38, 39, 43));
+        getWindow().setNavigationBarColor(android.graphics.Color.rgb(38, 39, 43));
 
         MmexApplication.getApp().iocComponent.inject(this);
 
