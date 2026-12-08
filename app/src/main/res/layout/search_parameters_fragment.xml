@@ -20,7 +20,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:focusable="true"
     android:focusableInTouchMode="true"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#26272B">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -28,7 +29,7 @@
         android:layout_margin="@dimen/mmx_margin"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:padding="@dimen/mmx_padding">
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,6 +39,7 @@
             <!-- Account -->
             <com.money.manager.ex.view.RobotoTextView
                 style="?attr/headerTextViewStyle"
+                android:textColor="#BFC2CA"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/account" />
@@ -122,6 +124,7 @@
                 <com.money.manager.ex.view.RobotoTextView
                     android:id="@+id/textViewFromAmount"
                     style="?attr/holoSpinnerStyle"
+                    android:textColor="#F2F2F4"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
@@ -210,7 +213,9 @@
                     android:id="@+id/editTextTransNumber"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/transaction_number" />
+                    android:hint="@string/transaction_number"
+                    android:textColor="#F2F2F4"
+                    android:textColorHint="#92959D" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.money.manager.ex.view.RobotoTextView
@@ -234,6 +239,8 @@
                     android:drawablePadding="@dimen/mmx_padding"
                     android:gravity="top|start"
                     android:hint="@string/notes"
+                    android:textColor="#F2F2F4"
+                    android:textColorHint="#92959D"
                     android:inputType="textMultiLine"
                     android:scrollHorizontally="false"
                     android:textCursorDrawable="@null" />
@@ -248,7 +255,7 @@
 
                 <com.mikepenz.iconics.view.IconicsImageView
                     app:iiv_icon="gmd-format_color_fill"
-                    app:iiv_color="?android:textColorSecondary"
+                    app:iiv_color="#AEB2BC"
                     app:iiv_size="@dimen/mmx_icon_size"
                     android:layout_width="@dimen/mmx_side_icon_size"
                     android:layout_height="wrap_content"
