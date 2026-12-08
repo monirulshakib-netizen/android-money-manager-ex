@@ -260,7 +260,11 @@ public class HomeFragment
         prgAccountBills = view.findViewById(R.id.progressAccountBills);
 
         mFloatingActionButton = view.findViewById(R.id.fab);
-        mFloatingActionButton.setOnClickListener(v -> startNewTransaction());
+        // The redesigned dashboard uses its own central Add navigation control.
+        // Keep compatibility with layouts that still include the legacy FAB.
+        if (mFloatingActionButton != null) {
+            mFloatingActionButton.setOnClickListener(v -> startNewTransaction());
+        }
 
         View quickIncome = view.findViewById(R.id.buttonQuickIncome);
         View quickExpense = view.findViewById(R.id.buttonQuickExpense);
