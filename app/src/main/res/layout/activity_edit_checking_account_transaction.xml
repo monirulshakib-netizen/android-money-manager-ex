@@ -91,12 +91,23 @@
 
                         <com.shamanland.fonticon.FontIconView
                             android:id="@+id/depositButtonIcon"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginTop="4dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerHorizontal="true"
                             android:text="@string/ic_diff_added"
                             android:textColor="@color/material_green_700"
                             android:textSize="@dimen/fonticon_drawer" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:gravity="center"
+                            android:layout_marginBottom="3dp"
+                            android:text="আয়"
+                            android:textColor="#F2F2F4"
+                            android:textSize="12sp" />
                     </RelativeLayout>
                     <!-- Withdrawal -->
                     <RelativeLayout
@@ -108,12 +119,23 @@
 
                         <com.shamanland.fonticon.FontIconView
                             android:id="@+id/withdrawalButtonIcon"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginTop="4dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerHorizontal="true"
                             android:text="@string/ic_diff_removed"
                             android:textColor="@color/material_red_700"
                             android:textSize="@dimen/fonticon_drawer" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:gravity="center"
+                            android:layout_marginBottom="3dp"
+                            android:text="ব্যয়"
+                            android:textColor="#F2F2F4"
+                            android:textSize="12sp" />
                     </RelativeLayout>
                     <!-- Transfer -->
                     <RelativeLayout
@@ -125,12 +147,23 @@
 
                         <com.shamanland.fonticon.FontIconView
                             android:id="@+id/transferButtonIcon"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginTop="4dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerHorizontal="true"
                             android:text="@string/ic_share_square"
                             android:textColor="#D0D2D8"
                             android:textSize="@dimen/fonticon_drawer" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentBottom="true"
+                            android:gravity="center"
+                            android:layout_marginBottom="3dp"
+                            android:text="ট্রান্সফার"
+                            android:textColor="#F2F2F4"
+                            android:textSize="12sp" />
                     </RelativeLayout>
                 </LinearLayout>
 
