@@ -18,17 +18,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginLeft="@dimen/mmx_activity_side_margin"
-    android:layout_marginRight="@dimen/mmx_activity_side_margin"
+    android:layout_marginLeft="0dp"
+    android:layout_marginRight="0dp"
     android:animateLayoutChanges="true"
-    android:background="?attr/theme_background_color"
+    android:background="#26272B"
     android:focusable="true"
     android:focusableInTouchMode="true"
     android:orientation="vertical"
-    android:layout_marginStart="@dimen/mmx_activity_side_margin"
-    android:layout_marginEnd="@dimen/mmx_activity_side_margin">
+    android:layout_marginStart="0dp"
+    android:layout_marginEnd="0dp">
 
-    <include layout="@layout/toolbar" />
+    <include layout="@layout/toolbar_transaction_dark" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -39,10 +39,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingLeft="@dimen/mmx_activity_side_padding"
-            android:paddingRight="@dimen/mmx_activity_side_padding"
-            android:paddingStart="@dimen/mmx_activity_side_padding"
-            android:paddingEnd="@dimen/mmx_activity_side_padding">
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
 
             <!-- Transaction Type & Status headers -->
             <LinearLayout
@@ -52,6 +52,7 @@
 
                 <com.money.manager.ex.view.RobotoTextView
                     style="@style/Money.TextView.Header.Caption"
+                    android:textColor="#BFC2CA"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -128,7 +129,7 @@
                             android:layout_height="wrap_content"
                             android:layout_centerHorizontal="true"
                             android:text="@string/ic_share_square"
-                            android:textColor="@color/material_grey_700"
+                            android:textColor="#D0D2D8"
                             android:textSize="@dimen/fonticon_drawer" />
                     </RelativeLayout>
                 </LinearLayout>
@@ -163,7 +164,7 @@
 
                 <com.mikepenz.iconics.view.IconicsImageView
                     app:iiv_icon="gmd-today"
-                    app:iiv_color="?android:textColorSecondary"
+                    app:iiv_color="#AEB2BC"
                     app:iiv_size="@dimen/mmx_icon_size"
                     android:layout_width="@dimen/mmx_side_icon_size"
                     android:layout_height="wrap_content"
@@ -184,6 +185,8 @@
                 <com.money.manager.ex.view.RobotoTextView
                     android:id="@+id/textViewDate"
                     style="@style/Money.TextView.Widget.EditText"
+                    android:textColor="#F2F2F4"
+                    android:textColorHint="#92959D"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="match_parent"
@@ -487,6 +490,8 @@
                         android:layout_height="match_parent"
                         android:gravity="top|start"
                         android:hint="@string/notes"
+                        android:textColor="#F2F2F4"
+                        android:textColorHint="#92959D"
                         android:inputType="textMultiLine|textCapSentences"
                         android:scrollHorizontally="false"
                         android:textCursorDrawable="@null" />
@@ -520,6 +525,8 @@
                         android:layout_gravity="center_vertical"
                         android:ellipsize="end"
                         android:hint="@string/transaction_number"
+                        android:textColor="#F2F2F4"
+                        android:textColorHint="#92959D"
                         android:maxLines="1"
                         android:inputType="text"
                         android:textCursorDrawable="@null" />
@@ -562,6 +569,8 @@
                         android:layout_height="match_parent"
                         android:gravity="top|start"
                         android:hint="@string/tagsList_transactions"
+                        android:textColor="#F2F2F4"
+                        android:textColorHint="#92959D"
                         android:inputType="textCapSentences"
                         android:scrollHorizontally="false"
                         android:textCursorDrawable="@null"
