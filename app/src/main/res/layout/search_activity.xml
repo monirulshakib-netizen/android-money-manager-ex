@@ -21,10 +21,11 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#26272B">
 
     <!--<include layout="@layout/toolbar_actionbar_button_search_bar"/>-->
-    <include layout="@layout/toolbar" />
+    <include layout="@layout/toolbar_transaction_dark" />
 
     <LinearLayout
         android:id="@+id/fragmentMain"
