@@ -74,9 +74,8 @@
 
                 <!-- Transaction Type toggle buttons -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:layout_weight="1"
                     android:layout_gravity="center"
                     android:animateLayoutChanges="true"
                     android:baselineAligned="false"
@@ -171,8 +170,8 @@
                     android:id="@+id/spinnerStatus"
                     style="@style/Base.Widget.AppCompat.Spinner.Underlined"
                     android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
+                    android:layout_height="0dp"
+                    android:visibility="gone"
                     android:prompt="@string/status" />
 
             </LinearLayout>
