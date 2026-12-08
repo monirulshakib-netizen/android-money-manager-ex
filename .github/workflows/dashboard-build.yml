@@ -2,6 +2,7 @@
  # Rebuild after compact dashboard and localized category picker
  # Build the complete reference-style transaction UI
  # Build full-width transaction tabs
+ # Rebuild dark transaction and search screens
 name: Dashboard APK Build
 on:
   push:
