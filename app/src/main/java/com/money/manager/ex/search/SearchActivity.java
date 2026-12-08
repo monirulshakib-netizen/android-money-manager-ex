@@ -56,6 +56,8 @@ public class SearchActivity
         setTitle(R.string.search);
 
         setContentView(R.layout.search_activity);
+        getWindow().setStatusBarColor(android.graphics.Color.rgb(38, 39, 43));
+        getWindow().setNavigationBarColor(android.graphics.Color.rgb(38, 39, 43));
 
         SearchParametersFragment searchParametersFragment = getSearchFragment();
         if (!searchParametersFragment.isAdded()) {
