@@ -589,14 +589,14 @@ public class EditTransactionCommonFunctions {
 
         LinearLayout panel = new LinearLayout(getContext());
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(0, dp(10), 0, dp(8));
+        panel.setPadding(0, dp(6), 0, dp(6));
         panel.setBackgroundColor(Color.rgb(38, 39, 43));
 
         LinearLayout titleRow = new LinearLayout(getContext());
         titleRow.setGravity(Gravity.CENTER_VERTICAL);
-        titleRow.setPadding(dp(18), dp(8), dp(12), dp(12));
+        titleRow.setPadding(dp(16), dp(4), dp(10), dp(6));
         TextView title = new TextView(getContext());
-        title.setText("Category");
+        title.setText("ক্যাটাগরি");
         title.setTextColor(Color.WHITE);
         title.setTextSize(18);
         title.setTypeface(null, Typeface.BOLD);
@@ -625,18 +625,18 @@ public class EditTransactionCommonFunctions {
             String name = category.getCategoryName();
             item.setText(categoryEmoji(name) + " " + name);
             item.setTextColor(Color.WHITE);
-            item.setTextSize(14);
+            item.setTextSize(13);
             item.setGravity(Gravity.CENTER);
             item.setPadding(dp(5), dp(12), dp(5), dp(12));
             item.setMaxLines(2);
-            item.setMinHeight(dp(62));
+            item.setMinHeight(dp(58));
             GradientDrawable border = new GradientDrawable();
             border.setColor(Color.rgb(39, 40, 45));
             border.setStroke(dp(1), Color.rgb(63, 64, 69));
             item.setBackground(border);
             GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
             lp.width = 0;
-            lp.height = dp(72);
+            lp.height = dp(66);
             lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
             lp.setMargins(0, 0, 0, 0);
             grid.addView(item, lp);
@@ -651,7 +651,7 @@ public class EditTransactionCommonFunctions {
         }
         scroll.addView(grid);
         panel.addView(scroll, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(300)));
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(270)));
         close.setOnClickListener(v -> dialog.dismiss());
         edit.setOnClickListener(v -> {
             dialog.dismiss();
